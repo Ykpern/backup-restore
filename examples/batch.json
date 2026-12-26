@@ -1,0 +1,20 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "files": {
+        "docs/readme.txt": "engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering ",
+        "config.txt": "version=1"
+      }
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "files": {
+        "docs/readme.txt": "engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering engineering ",
+        "config.txt": "version=1"
+      }
+    }
+  }
+]
