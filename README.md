@@ -8,20 +8,27 @@ A backup is only useful if it can be restored and verified. This local project p
 
 The backup core builds archives from files and checks restoration destinations before extraction. The report verifies the restored manifest against the original. The independent incremental model hashes snapshots, identifies changed/deleted entries and applies the delta to verify equal content.
 
-```mermaid
-flowchart TD
-    A["Sample named files"]
-    B["Create and verify ZIP round trip"]
-    C["Apply incremental snapshot delta"]
-    D["Restore verification report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
-```
+### Incremental snapshot verification
 
-The two branches use the same input. `incremental_backup.py` contributes its own findings to the report assembled by `restore_verification.py`, so the results can be inspected side by side.
+The main ZIP round trip verifies the full restore; the independent delta model reconstructs a snapshot from prior contents and changed/deleted paths.
+
+```mermaid
+flowchart LR
+    A["Previous file snapshot"] --> B["Hash previous names and contents"]
+    C["New file snapshot"] --> D["Hash current names and contents"]
+    B --> E{"Path comparison"}
+    D --> E
+    E -->|Absent| F["Add deletion to delta"]
+    E -->|New or modified| G["Add changed content"]
+    E -->|Unchanged| H["Omit from delta"]
+    F --> I["Apply delta to previous snapshot"]
+    G --> I
+    H --> I
+    I --> J["Hash reconstructed snapshot"]
+    D --> K["Compare restored and current digests"]
+    J --> K
+    K --> L["Incremental payload and verification"]
+```
 
 ## Getting started
 
